@@ -1,13 +1,33 @@
 // Variables
-$primary-color: #25f359;  // Terminal green, short of pure #00ff00
+$primary-color: var(--primary);  // set per palette below
 $background-color: #0a0a0a;  // Near black
 $text-color: #e0e0e0;  // Light gray
 $link-color: $primary-color;
-$hover-color: #86f9a4;  // Lighter green for hover
+$hover-color: var(--hover);
 $accent-color: #1a1a1a;  // Slightly lighter than background
 $code-bg: #1c1c1c;  // Code background
 $font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-mono: "Fira Code", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+
+// Palettes: name -> (accent, hover). The first is the default.
+// Keep names in sync with the swatches and the saved-palette check in templates/base.html.
+$palettes: (
+  "green": (#25f359, #86f9a4),
+  "amber": (#ffb000, #ffd166),
+  "cyan": (#33ccff, #99e6ff),
+  "white": (#f0f0f0, #ffffff),
+);
+
+:root {
+  --primary: #{nth(map-get($palettes, "green"), 1)};
+  --hover: #{nth(map-get($palettes, "green"), 2)};
+}
+@each $name, $colors in $palettes {
+  :root[data-palette="#{$name}"] {
+    --primary: #{nth($colors, 1)};
+    --hover: #{nth($colors, 2)};
+  }
+}
 
 // Reset and base styles
 * {
@@ -56,8 +76,8 @@ h1, h2, h3, h4, h5, h6 {
 .navbar {
   background-color: $accent-color;
   padding: 1rem;
-  border-bottom: 1px solid rgba($primary-color, 0.3);
-  box-shadow: 0 2px 10px rgba($primary-color, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, $primary-color 30%, transparent);
+  box-shadow: 0 2px 10px color-mix(in srgb, $primary-color 10%, transparent);
   position: relative;
 
   .container {
@@ -83,12 +103,12 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
     color: $primary-color;
     text-decoration: none;
-    text-shadow: 0 0 10px rgba($primary-color, 0.5);
+    text-shadow: 0 0 10px color-mix(in srgb, $primary-color 50%, transparent);
     letter-spacing: 1px;
     
     &:hover {
-      color: lighten($primary-color, 10%);
-      text-shadow: 0 0 15px rgba($primary-color, 0.8);
+      color: $hover-color;
+      text-shadow: 0 0 15px color-mix(in srgb, $primary-color 80%, transparent);
     }
   }
 
@@ -169,8 +189,8 @@ h1, h2, h3, h4, h5, h6 {
       left: 0;
       right: 0;
       background-color: $accent-color;
-      border-bottom: 1px solid rgba($primary-color, 0.3);
-      box-shadow: 0 2px 10px rgba($primary-color, 0.1);
+      border-bottom: 1px solid color-mix(in srgb, $primary-color 30%, transparent);
+      box-shadow: 0 2px 10px color-mix(in srgb, $primary-color 10%, transparent);
       
       &--active {
         display: flex;
@@ -195,7 +215,7 @@ h1, h2, h3, h4, h5, h6 {
 
       &:hover {
         color: $primary-color;
-        border-color: rgba($primary-color, 0.3);
+        border-color: color-mix(in srgb, $primary-color 30%, transparent);
       }
 
       &.active {
@@ -214,7 +234,7 @@ h1, h2, h3, h4, h5, h6 {
   .title {
     font-size: 2.1rem;
     color: $primary-color;
-    text-shadow: 0 0 10px rgba($primary-color, 0.3);  // glow only on large page titles
+    text-shadow: 0 0 10px color-mix(in srgb, $primary-color 30%, transparent);  // glow only on large page titles
     margin-bottom: 2rem;
   }
 
@@ -276,8 +296,8 @@ h1, h2, h3, h4, h5, h6 {
     height: auto;
     margin: 2rem 0;
     border-radius: 4px;
-    box-shadow: 0 0 20px rgba($primary-color, 0.2);
-    border: 1px solid rgba($primary-color, 0.1);
+    box-shadow: 0 0 20px color-mix(in srgb, $primary-color 20%, transparent);
+    border: 1px solid color-mix(in srgb, $primary-color 10%, transparent);
   }
 
   // Code blocks
@@ -325,7 +345,7 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 4px;
     font-size: 1em;
     line-height: 1.3;
-    border: 1px solid rgba($primary-color, 0.2);
+    border: 1px solid color-mix(in srgb, $primary-color 20%, transparent);
     padding: 1rem;
     overflow: auto;
     margin: 1.5rem 0em;
@@ -338,6 +358,98 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.8;
+}
+
+// Palette picker: a row of phosphor dots, built on radio inputs for keyboard + screen reader support
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.palette {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border: none;
+  border-left: 1px solid color-mix(in srgb, $primary-color 25%, transparent);
+  margin-left: 0.25rem;
+  padding: 0.2rem 0 0.2rem 0.85rem;
+
+  @media (max-width: 850px) {
+    justify-content: center;
+    border-left: none;
+    border-top: 1px solid color-mix(in srgb, $primary-color 25%, transparent);
+    margin: 0.5rem 2rem 0;
+    padding: 0.6rem 0 0;
+  }
+
+  &__swatch {
+    position: relative;
+    display: block;
+    padding: 0.4rem;  // 24px tap target around a 11px dot
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__dot {
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background-color: var(--swatch);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--swatch) 60%, transparent);
+    opacity: 0.55;
+    outline: 1.5px solid transparent;
+    outline-offset: 3px;
+    transition: opacity 0.2s ease, outline-color 0.2s ease, transform 0.2s ease;
+  }
+
+  &__swatch:hover &__dot {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  input:checked + &__dot {
+    opacity: 1;
+    outline-color: var(--swatch);
+  }
+
+  input:focus-visible + &__dot {
+    outline-color: $text-color;
+  }
+}
+
+@each $name, $colors in $palettes {
+  .palette__swatch--#{$name} {
+    --swatch: #{nth($colors, 1)};
+  }
+}
+
 // Blog List
 .content .blog-list {
   list-style: none;
@@ -347,14 +459,14 @@ h1, h2, h3, h4, h5, h6 {
   &__item {
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid rgba($primary-color, 0.2);
+    border-bottom: 1px solid color-mix(in srgb, $primary-color 20%, transparent);
     transition: all 0.2s ease;
     background-color: $accent-color;
     border-radius: 4px;
 
     &:hover {
       background-color: lighten($accent-color, 3%);
-      box-shadow: 0 0 15px rgba($primary-color, 0.1);
+      box-shadow: 0 0 15px color-mix(in srgb, $primary-color 10%, transparent);
       transform: translateY(-2px);
     }
 
@@ -398,7 +510,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: $accent-color;
   padding: 2rem 0;
   margin-top: auto;
-  border-top: 1px solid rgba($primary-color, 0.3);
+  border-top: 1px solid color-mix(in srgb, $primary-color 30%, transparent);
   
   .container {
     display: flex;
@@ -419,7 +531,7 @@ h1, h2, h3, h4, h5, h6 {
         color: $text-color;
         padding: 0.5rem;
         border-radius: 50%;
-        background-color: rgba($primary-color, 0.1);
+        background-color: color-mix(in srgb, $primary-color 10%, transparent);
         border: 1px solid transparent;
         transition: all 0.2s ease;
         display: flex;
@@ -427,10 +539,10 @@ h1, h2, h3, h4, h5, h6 {
         justify-content: center;
 
         &:hover {
-          background-color: rgba($primary-color, 0.2);
+          background-color: color-mix(in srgb, $primary-color 20%, transparent);
           border-color: $primary-color;
           transform: translateY(-2px);
-          box-shadow: 0 0 15px rgba($primary-color, 0.2);
+          box-shadow: 0 0 15px color-mix(in srgb, $primary-color 20%, transparent);
 
           .social-links__icon {
             fill: $primary-color;
@@ -486,7 +598,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: $accent-color;
   padding: 2rem;
   border-radius: 4px;
-  border: 1px solid rgba($primary-color, 0.2);
+  border: 1px solid color-mix(in srgb, $primary-color 20%, transparent);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
   p {
