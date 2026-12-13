@@ -63,6 +63,15 @@
   <link rel="icon" type="image/svg+xml" href="{{ get_url(path="favicon-icon.svg") | safe }}">
   
   {# Styles #}
+  <script>
+    // Apply the saved palette before first paint so there's no flash of the default colors
+    try {
+      var savedPalette = localStorage.getItem("palette");
+      if (["amber", "cyan", "white"].includes(savedPalette)) {
+        document.documentElement.dataset.palette = savedPalette;
+      }
+    } catch { /* storage blocked: keep the default palette */ }
+  </script>
   <link rel="stylesheet" href="{{ get_url(path="style.css") | safe }}">
 
   {% block rss %}
@@ -124,6 +133,18 @@
             about
         </a>
         </li>
+        <li class="navbar__item navbar__palette">
+          <fieldset class="palette">
+            <legend class="visually-hidden">Color palette</legend>
+            {% for name in ["green", "amber", "cyan", "white"] %}
+            <label class="palette__swatch palette__swatch--{{ name }}" title="{{ name }}">
+              <input type="radio" name="palette" value="{{ name }}">
+              <span class="palette__dot"></span>
+              <span class="visually-hidden">{{ name }}</span>
+            </label>
+            {% endfor %}
+          </fieldset>
+        </li>
       </ul>
     </div>
   </nav>
@@ -140,6 +161,19 @@
     document.querySelector('.navbar__toggle').addEventListener('click', function() {
       document.querySelector('.navbar__menu').classList.toggle('navbar__menu--active');
       this.classList.toggle('navbar__toggle--active');
+    });
+
+    var palettePicker = document.querySelector('.palette');
+    var currentPalette = document.documentElement.dataset.palette || 'green';
+    palettePicker.querySelector('input[value="' + currentPalette + '"]').checked = true;
+    palettePicker.addEventListener('change', function(event) {
+      var name = event.target.value;
+      if (name === 'green') {
+        delete document.documentElement.dataset.palette;
+      } else {
+        document.documentElement.dataset.palette = name;
+      }
+      try { localStorage.setItem('palette', name); } catch { /* storage blocked: applies to this page only */ }
     });
   </script>
 </body>
