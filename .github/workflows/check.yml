@@ -21,7 +21,7 @@ jobs:
 
       - uses: taiki-e/install-action@v2
         with:
-          tool: zola@0.20
+          tool: zola@0.23
 
       - name: Enable Corepack
         run: corepack enable
@@ -37,3 +37,7 @@ jobs:
 
       - name: Run Checks
         run: yarn check
+
+      # zola check doesn't render templates; a build catches template errors before deploy
+      - name: Build
+        run: yarn build
