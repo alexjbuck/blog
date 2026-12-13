@@ -1,7 +1,7 @@
 +++
-title = "tactical platform data interface"
+title = "Tactical Platform Data Interface"
 date = 2025-04-16
-description = "Thoughts on building good human interfaces for data collection from tactical systems"
+description = "Collecting data from airgapped aircraft is mostly a human problem. Lessons from the MH-60R, and the tool I built to cut the aircrew's part to a few clicks."
 draft = false
 
 [taxonomies]

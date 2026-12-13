@@ -6,7 +6,7 @@ import globals from "globals";
 import * as tomlParser from "toml-eslint-parser";
 
 export default [
-  { ignores: ["public/**", "**/*.md"] },
+  { ignores: ["public/**", "**/*.md", ".pnp.*", ".yarn/**"] },
   js.configs.recommended,
   {
     files: ["**/*.js"],

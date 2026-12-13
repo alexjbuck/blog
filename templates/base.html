@@ -13,7 +13,7 @@
   {# Dynamic title based on page type #}
   <title>
     {%- if page?.title -%}
-      {{ page?.title | lower }} | {{ config.extra.site_title | lower}}
+      {{ page?.title }} | {{ config.extra.site_title | lower}}
     {%- elif section?.title -%}
       {{ section?.title | lower }} | {{ config.extra.site_title | lower}}
     {%- else -%}

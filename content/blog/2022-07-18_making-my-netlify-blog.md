@@ -1,7 +1,7 @@
 +++
-title = "making [an earlier version of] this site"
+title = "Making [an Earlier Version of] This Site"
 date = 2022-07-18
-description= "An adventure with Gatsby and Netlify"
+description = "Notes from building an earlier version of this site in a single day with Gatsby and Netlify CMS."
 +++
 
 *Note: This post reflects my lessons from 2022 making an earlier iteration of
