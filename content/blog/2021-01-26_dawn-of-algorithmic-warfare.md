@@ -1,7 +1,7 @@
 +++
-title = "the dawn of algorithmic warfare"
+title = "The Dawn of Algorithmic Warfare"
 date = 2023-11-24
-description = "Republishing my article submitted to and published by the Naval Helicopter Association."
+description = "Machine learning runs on examples, and naval helicopter squadrons weren't saving theirs. My Rotor Review article on how the HSM community can start collecting."
 
 [taxonomies]
 tags = ["ai", "military", "defense"]

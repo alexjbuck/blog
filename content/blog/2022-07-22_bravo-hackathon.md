@@ -1,7 +1,7 @@
 +++
-title = "us air force BRAVO 01 hackathon"
+title = "US Air Force BRAVO 01 Hackathon"
 date = 2022-07-23
-description = "A wrap-up of the weeklong experience that was the USAF BRAVO 01 Hackathon"
+description = "A week at the USAF BRAVO 01 hackathon, wrestling with undocumented classified data, and why data work should start from the problem, not the data."
 
 [taxonomies]
 tags = ["military","defense"]

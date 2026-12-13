@@ -1,11 +1,13 @@
 // Variables
-$primary-color: #00ff00;  // Matrix green
+$primary-color: #4ade80;  // Muted terminal green
 $background-color: #0a0a0a;  // Near black
 $text-color: #e0e0e0;  // Light gray
-$link-color: #00ff00;  // Matrix green
-$hover-color: #00cc00;  // Slightly darker green
+$link-color: $primary-color;
+$hover-color: #86efac;  // Lighter green for hover
 $accent-color: #1a1a1a;  // Slightly lighter than background
 $code-bg: #1c1c1c;  // Code background
+$font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: "Fira Code", "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 
 // Reset and base styles
 * {
@@ -15,13 +17,21 @@ $code-bg: #1c1c1c;  // Code background
 }
 
 body {
-  font-family: "Fira Code", "Source Code Pro", monospace;
+  font-family: $font-body;
   line-height: 1.6;
   color: $text-color;
   background-color: $background-color;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar, .blog-list__meta, code, pre {
+  font-family: $font-mono;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
 }
 
 // Layout
@@ -32,7 +42,7 @@ body {
 
   // Content container - for blog posts and regular pages
   &--content {
-    max-width: 900px;  // Slightly wider reading width
+    max-width: 760px;  // ~75 characters per line in the body font
     margin: 0 auto;
   }
 }
@@ -47,7 +57,7 @@ body {
   background-color: $accent-color;
   padding: 1rem;
   border-bottom: 1px solid rgba($primary-color, 0.3);
-  box-shadow: 0 2px 10px rgba(0, 255, 0, 0.1);
+  box-shadow: 0 2px 10px rgba($primary-color, 0.1);
   position: relative;
 
   .container {
@@ -160,7 +170,7 @@ body {
       right: 0;
       background-color: $accent-color;
       border-bottom: 1px solid rgba($primary-color, 0.3);
-      box-shadow: 0 2px 10px rgba(0, 255, 0, 0.1);
+      box-shadow: 0 2px 10px rgba($primary-color, 0.1);
       
       &--active {
         display: flex;
@@ -186,7 +196,6 @@ body {
       &:hover {
         color: $primary-color;
         border-color: rgba($primary-color, 0.3);
-        text-shadow: 0 0 5px rgba($primary-color, 0.5);
       }
 
       &.active {
@@ -199,14 +208,13 @@ body {
 
 // Content Styles - shared between blog posts and regular pages
 .content {
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.6;
 
   .title {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
     color: $primary-color;
     margin-bottom: 2rem;
-    text-shadow: 0 0 10px rgba($primary-color, 0.3);
   }
 
   p {
@@ -216,14 +224,13 @@ body {
   h2 {
     color: $primary-color;
     margin: 1.5rem 0 1.5rem;
-    font-size: 1.8rem;
-    text-shadow: 0 0 5px rgba($primary-color, 0.3);
+    font-size: 1.5rem;
   }
 
   h3 {
     color: $primary-color;
     margin: 2rem 0 1.2rem;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
   }
 
   ul, ol {
@@ -238,14 +245,14 @@ body {
 
   a {
     color: $link-color;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: all 0.2s ease;
-    text-shadow: 0 0 5px rgba($link-color, 0.2);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
 
     &:hover {
-      border-color: $link-color;
-      text-shadow: 0 0 8px rgba($link-color, 0.4);
+      color: $hover-color;
+      text-decoration-thickness: 2px;
     }
   }
   blockquote {
@@ -253,7 +260,6 @@ body {
     font-size: 1.0rem;
     font-style: italic;
     color: $primary-color;
-    text-shadow: 0 0 10px rgba($primary-color, 0.5);
 
     cite {
       font-size: 0.8rem;
@@ -301,8 +307,17 @@ body {
   }
 
   code {
-    font-family: "Fira Code", monospace;
     color: $primary-color;
+  }
+
+  // Inline code: neutral chip so it is not mistaken for a link
+  :not(pre) > code {
+    color: $text-color;
+    background-color: $code-bg;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
   }
 
   pre {
@@ -348,29 +363,24 @@ body {
 
   &__title {
     margin: 0 0 0rem;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     
     a {
       color: $primary-color;
       text-decoration: none;
       
-      &:hover {
-        text-shadow: 0 0 8px rgba($primary-color, 0.5);
-      }
     }
   }
 
   &__description {
     color: darken($text-color, 20%);
-    font-size: 1.1rem;
+    font-size: 1rem;
     margin: 0 0 1rem;
   }
 
   &__meta {
     font-size: 0.9rem;
     color: darken($text-color, 30%);
-    font-family: "Fira Code", monospace;
-
     time {
       display: inline-block;
     }
@@ -454,16 +464,16 @@ body {
 
   .content {
     .title {
-      font-size: 2rem;
+      font-size: 1.75rem;
     }
 
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       margin: 2rem 0 1.2rem;
     }
 
     h3 {
-      font-size: 1.3rem;
+      font-size: 1.1rem;
       margin: 1.8rem 0 1rem;
     }
   }
@@ -501,7 +511,7 @@ body {
     color: $primary-color;
     text-decoration: none;
     &:hover {
-      text-shadow: 0 0 8px rgba($primary-color, 0.5);
+      color: $hover-color;
     }
   }
 }

@@ -1,7 +1,7 @@
 +++
 title = "Building Your Cursor IDE Stdlib"
 date = 2025-04-07
-description = "A deep dive into Cursor IDE's self-learning capabilities through .cursor/rules, exploring how to build and maintain your own standard library of AI knowledge."
+description = "Using Cursor's rules system to build a standard library of project knowledge, including a rule that has the AI write new rules as it learns."
 draft = false
 
 [taxonomies]

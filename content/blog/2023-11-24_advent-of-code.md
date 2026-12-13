@@ -1,7 +1,7 @@
 +++
-title = "advent of code 2023"
+title = "Advent of Code 2023"
 date = 2023-11-24
-description = "Discovering the Advent of Code challenge and trying my hand at some Rust!"
+description = "Using Advent of Code 2023 as daily Rust practice, and how Copilot's autocomplete got me past hunting through the standard library."
 
 [taxonomies]
 tags = ["rust"]
