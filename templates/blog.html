@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "partials/blog-list.html" as blog_macros %}
 
 {% block content %}
 <article class="content">
@@ -9,6 +8,6 @@
   <p>{{ section.description | lower }}</p>
   {% endif %}
 
-  {{ blog_macros::blog_list(pages=section.pages) }}
+  {{<blog_list pages={section.pages} />}}
 </article>
 {% endblock content %}

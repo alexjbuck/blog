@@ -21,21 +21,22 @@ feed_limit = 20
 # Enable robots.txt generation
 generate_robots_txt = true
 
+# Posts don't use Tera; skip templating so code samples with {{ }} render as written
+skip_content_templating = ["**/*.md"]
+
 [markdown]
-# Whether to do syntax highlighting
-# Theme can be customised by setting the `highlight_theme` variable to a theme supported by Zola
-highlight_code = true
-
-# The theme to use for code highlighting.
-# See below for list of allowed values.
-# highlight_theme = "github-dark"
-
 # When set to "true", emoji aliases translated to their corresponding
 # Unicode emoji equivalent in the rendered Markdown files. (e.g.: :smile: => 😄)
 render_emoji = true
 
 # Enable smart punctuation
 smart_punctuation = true
+
+# Syntax highlighting. Themes: https://textmate-grammars-themes.netlify.app/
+[markdown.highlighting]
+theme = "github-dark"
+# Fail the build on unknown code block languages (grammar names changed in 0.22)
+error_on_missing_language = true
 
 [extra]
 # Put all your custom variables here

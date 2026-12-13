@@ -1,4 +1,4 @@
-{% macro blog_list(pages) %}
+{% component blog_list(pages) %}
 <ul class="blog-list">
   {% for page in pages %}
   <li class="blog-list__item">
@@ -17,4 +17,4 @@
   </li>
   {% endfor %}
 </ul>
-{% endmacro blog_list %} 
+{% endcomponent blog_list %} 
