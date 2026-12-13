@@ -1,9 +1,9 @@
 // Variables
-$primary-color: #4ade80;  // Muted terminal green
+$primary-color: #25f359;  // Terminal green, short of pure #00ff00
 $background-color: #0a0a0a;  // Near black
 $text-color: #e0e0e0;  // Light gray
 $link-color: $primary-color;
-$hover-color: #86efac;  // Lighter green for hover
+$hover-color: #86f9a4;  // Lighter green for hover
 $accent-color: #1a1a1a;  // Slightly lighter than background
 $code-bg: #1c1c1c;  // Code background
 $font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -214,6 +214,7 @@ h1, h2, h3, h4, h5, h6 {
   .title {
     font-size: 2.1rem;
     color: $primary-color;
+    text-shadow: 0 0 10px rgba($primary-color, 0.3);  // glow only on large page titles
     margin-bottom: 2rem;
   }
 
@@ -332,6 +333,7 @@ h1, h2, h3, h4, h5, h6 {
     code {
       padding: 0;
       border: none;
+      color: inherit;  // untokenized text uses the highlight theme's foreground, not the site green
     }
   }
 }
